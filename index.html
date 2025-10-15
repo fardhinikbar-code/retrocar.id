@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RetroCar.id – Pilihan Mobil Second & Vintage Berkualitas</title>
+
+  <!-- Font & AOS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f8f8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%);
+      color: #fff;
+      padding: 0.9rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      backdrop-filter: blur(4px);
+    }
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.2px; }
+    .nav-links { display: flex; gap: 1.2rem; align-items:center; }
+    .nav-links a { color: #fff; font-weight:500; padding: 0.4rem 0.6rem; border-radius:6px; }
+    .nav-links a:hover { color:#ffd700; background: rgba(255,255,255,0.03); }
+
+    /* Burger */
+    .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #fff; }
+    .nav-links.mobile { display:none; flex-direction:column; position:absolute; top:64px; right:1rem; background: linear-gradient(135deg,#0066cc,#cc0000); padding:0.7rem; border-radius:8px; box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(rgba(0,102,204,0.6), rgba(204,0,0,0.6)),
+        url('https://via.placeholder.com/1920x800?text=Mobil+Vintage') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      margin-top: 64px; /* offset header */
+      padding: 3rem 1rem;
+    }
+    .hero-content h1 { font-size: 3rem; margin-bottom:0.6rem; text-shadow:2px 2px 6px rgba(0,0,0,0.45); }
+    .hero-content p { font-size:1.05rem; margin-bottom:1rem; opacity:0.95; }
+    .cta-button {
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%);
+      color: #fff; padding: 0.9rem 1.8rem; border-radius: 50px; font-weight:600;
+      transition: transform .28s, box-shadow .28s;
+      display:inline-block;
+    }
+    .cta-button:hover { transform: translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.2); }
+
+    /* ===== CATALOG ===== */
+    .catalog { padding: 3.5rem 1rem; max-width: 1200px; margin: 0 auto; }
+    .section-title { text-align:center; font-size:2.2rem; color: #0066cc; margin-bottom:1.8rem; }
+    .filters { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.6rem; }
+    .filters select, .filters input { padding:0.5rem; border-radius:6px; border:1px solid #ddd; background:#fff; }
+
+    .cars-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.2rem; }
+    .car-card {
+      background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      transition: transform .32s ease, box-shadow .32s ease;
+    }
+    .car-card:hover { transform: translateY(-8px) scale(1.01); box-shadow:0 18px 45px rgba(0,0,0,0.12); }
+    .car-image { width:100%; height:200px; background:#ddd; display:block; }
+    .car-image img { width:100%; height:100%; object-fit:cover; transition: transform .35s ease; display:block; }
+    .car-card:hover .car-image img { transform: scale(1.04); }
+    .car-info { padding:1rem 1.2rem 1.4rem; }
+    .car-title { font-size:1.15rem; font-weight:600; margin-bottom:0.4rem; color:#111; }
+    .car-price {
+      font-size:1.25rem; font-weight:700;
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom:0.7rem;
+    }
+    .car-desc { color:#666; margin-bottom:0.9rem; font-size:0.95rem; }
+
+    .car-actions { display:flex; gap:0.6rem; flex-direction:column; }
+    .add-cart-btn {
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%);
+      color: #fff; border: none; padding: 0.75rem 1rem; border-radius: 50px; font-weight:600;
+      cursor:pointer; transition: transform .2s;
+      width:100%;
+    }
+    .add-cart-btn:active { transform: scale(.98); }
+    .car-cta {
+      display:inline-block; text-align:center; padding:0.6rem 0.8rem; border-radius:8px;
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%); color:#fff; font-weight:600;
+    }
+    .car-cta:hover { opacity:0.95; transform:translateY(-2px); }
+
+    /* ===== FEATURES / ABOUT / TESTIMONIALS / CONTACT ===== */
+    .features { padding:2.5rem 1rem; text-align:center; max-width:1200px; margin:0 auto; }
+    .features-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem; margin-top:1rem; }
+    .features-grid .card { background:#fff; padding:1rem; border-radius:10px; box-shadow:0 8px 25px rgba(0,0,0,0.06); }
+
+    .about { background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%); color:#fff; padding:2.5rem 1rem; text-align:center; margin-top:1.2rem; border-radius:12px; }
+
+    .testimonials { padding:2.5rem 1rem; max-width:1200px; margin:0 auto; }
+    .testimonial-grid { display:grid; gap:1rem; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); margin-top:1rem; }
+    .testimonial { background:#fff; padding:1rem; border-radius:10px; box-shadow:0 8px 25px rgba(0,0,0,0.06); font-style:italic; }
+
+    .contact { background: linear-gradient(135deg, #cc0000 0%, #0066cc 100%); color:#fff; padding:2rem 1rem; text-align:center; margin-top:1.2rem; border-radius:12px; }
+    .contact form { max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+    .contact input, .contact textarea { padding:0.9rem; border-radius:8px; border:none; font-family:inherit; }
+
+    /* ===== FOOTER ===== */
+    footer { background: linear-gradient(135deg,#0066cc,#cc0000); color:#fff; text-align:center; padding:0.8rem; margin-top:1.6rem; border-radius:6px; }
+
+    /* ===== CART FLOATING & PANEL ===== */
+    .cart-icon {
+      position: fixed; top: 110px; right: 22px;
+      background: linear-gradient(135deg, #0066cc 0%, #cc0000 100%);
+      color: white; padding: 10px 16px; border-radius: 30px; cursor:pointer; z-index:1200;
+      box-shadow:0 8px 26px rgba(0,0,0,0.12); font-weight:700;
+    }
+    #cart-count { background:#ffd700; color:#000; padding:3px 8px; border-radius:999px; margin-left:8px; font-weight:700; }
+
+    #cart-panel {
+      position: fixed; top:0; right:-420px; width:340px; height:100vh; background:#fff; z-index:1199;
+      box-shadow:-12px 0 30px rgba(0,0,0,0.12); transition: right .35s ease; padding:18px; overflow:auto;
+    }
+    #cart-panel.show { right:0; }
+    #cart-panel h3 { color:#cc0000; text-align:center; margin-bottom:8px; }
+    #cart-items li { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f0f0f0; font-size:0.95rem; }
+    .cart-total { font-weight:700; text-align:center; margin-top:10px; font-size:1.05rem; }
+
+    /* Checkout whatsapp button inside panel */
+    .wa-checkout { background:#25d366; color:#fff; padding:10px; border-radius:8px; border:none; cursor:pointer; display:block; width:100%; font-weight:700; margin-top:10px; }
+
+    /* ===== WHATSAPP FLOAT BUTTON ===== */
+    .whatsapp-float {
+      position: fixed; width:60px; height:60px; bottom:18px; right:18px; border-radius:50%;
+      background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; z-index:1200;
+      box-shadow:0 8px 26px rgba(0,0,0,0.18); font-size:26px; cursor:pointer;
+      animation: whatsapp-blink 2.4s infinite;
+    }
+    @keyframes whatsapp-blink { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+
+    /* ===== SCROLL TOP BTN ===== */
+    #scrollTopBtn {
+      position: fixed; bottom:90px; right:18px; width:44px; height:44px; border-radius:50%;
+      background: linear-gradient(135deg,#0066cc,#cc0000); color:#fff; border:none; cursor:pointer; z-index:1200; display:none;
+      box-shadow:0 8px 26px rgba(0,0,0,0.14);
+    }
+    #scrollTopBtn.show { display:block; }
+ /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .hero-content h1 { font-size:2.4rem; }
+      .car-image { height:180px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display:none; }
+      .menu-toggle { display:block; }
+      .nav-links.mobile { display:none; width:200px; }
+      .menu-toggle.active + .nav-links.mobile { display:flex; }
+      .cart-icon { top:auto; bottom:170px; right:16px; padding:8px 12px; }
+      #cart-panel { width:92%; right:-100%; }
+      #cart-panel.show { right:0; }
+      .hero { min-height:60vh; padding:2rem 1rem; }
+      .car-info { padding:0.9rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size:1.9rem; }
+      .car-image { height:150px; }
+      .cta-button { padding:0.7rem 1.1rem; }
+      .cart-icon { bottom:220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">RetroCar.id</div>
+
+      <!-- Desktop links -->
+      <div class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#catalog">Daftar Mobil</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#testimonials">Testimoni</a>
+        <a href="#contact">Hubungi Kami</a>
+      </div>
+
+      <!-- Mobile toggle -->
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">☰</div>
+        <div class="nav-links mobile" id="mobileNav">
+          <a href="#home" onclick="closeMenu()">Beranda</a>
+          <a href="#catalog" onclick="closeMenu()">Daftar Mobil</a>
+          <a href="#about" onclick="closeMenu()">Tentang Kami</a>
+          <a href="#testimonials" onclick="closeMenu()">Testimoni</a>
+          <a href="#contact" onclick="closeMenu()">Hubungi Kami</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" data-aos="fade-in">
+    <div class="hero-content" data-aos="zoom-in">
+      <h1>RetroCar</h1>
+      <p>Pilihan mobil second & vintage berkualitas — mesin terawat, surat lengkap.</p>
+      <a class="cta-button" href="#catalog">Lihat Mobil Sekarang</a>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="catalog">
+    <!-- CART ICON -->
+    <div class="cart-icon" onclick="toggleCart()" title="Buka Keranjang">
+      🛒 <span id="cart-count">0</span>
+    </div>
+
+    <!-- CART PANEL -->
+    <div id="cart-panel" aria-hidden="true">
+      <h3>Keranjang Saya</h3>
+      <ul id="cart-items"></ul>
+      <div class="cart-total">Total: <span id="cart-total">Rp 0</span></div>
+      <button onclick="clearCart()" style="margin-top:10px; background: linear-gradient(135deg,#0066cc,#cc0000); color:#fff; padding:10px; border-radius:8px; border:none; width:100%;">Hapus Semua</button>
+      <button class="wa-checkout" onclick="checkoutWhatsApp()">Checkout via WhatsApp</button>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Daftar Mobil Tersedia</h2>
+
+    <div class="cars-grid">
+      <!-- Car 1 -->
+      <div class="car-card" data-aos="fade-up" data-aos-delay="50">
+        <div class="car-image">
+          <img src="https://imgx.gridoto.com/crop/0x0:0x0/700x465/filters:watermark(file/2017/gridoto/img/watermark.png,5,5,60)/photo/2021/06/25/img_2236jpg-20210625024316.jpg" alt="Toyota Corolla DX 1982">
+        </div>
+        <div class="car-info">
+          <h3 class="car-title">Toyota Corolla DX 1982</h3>
+          <div class="car-price">Rp 75.000.000</div>
+          <p class="car-desc">Kondisi: Mesin terawat, interior original, surat lengkap.</p>
+          <div class="car-actions">
+            <button class="add-cart-btn" onclick="addToCart('Toyota Corolla DX 1982', 75000000)">Tambah ke Keranjang</button>
+            <a class="car-cta" href="https://wa.me/6287831356330?text=Saya+minat+Toyota+Corolla+DX+1982" target="_blank" rel="noopener">Checkout Via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Car 2 -->
+      <div class="car-card" data-aos="fade-up" data-aos-delay="90">
+        <div class="car-image">
+          <img src="https://cdn.dealeraccelerate.com/ag/3/999/77510/1920x1440/1978-mercedes-benz-300d" alt="Mercedes-Benz W123 1978">
+        </div>
+        <div class="car-info">
+          <h3 class="car-title">Mercedes-Benz W123 1978</h3>
+          <div class="car-price">Rp 120.000.000</div>
+          <p class="car-desc">Kondisi: Cat baru, interior kulit, cocok untuk kolektor.</p>
+          <div class="car-actions">
+            <button class="add-cart-btn" onclick="addToCart('Mercedes-Benz W123 1978', 120000000)">Tambah ke Keranjang</button>
+            <a class="car-cta" href="https://wa.me/6285772959514?text=Saya+minat+Mercedes-Benz+W123+1978" target="_blank" rel="noopener">Checkout Via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Car 3 -->
+      <div class="car-card" data-aos="fade-up" data-aos-delay="130">
+        <div class="car-image">
+          <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdJZghmJKZYBD6Afn_fv2aGj1N8cWFNE2zRQPh0GYEMo-Zwrl6Nk1XdFItfTlpZ64I5zsXBHPDid2Ldq4re8APtR06a0ARXAB0YhGeYWY31VrkD9QCHwziI-Gbh7LuuUVzrkfQvWa_qQPvtax6xSKlpAdMw?key=TGNWUgN2uBQTorDgAXCpaA" alt="Honda Civic Ferio 1996">
+        </div>
+        <div class="car-info">
+          <h3 class="car-title">Honda Civic Ferio 1996</h3>
+          <div class="car-price">Rp 65.000.000</div>
+          <p class="car-desc">Kondisi: Mesin halus, modif ringan, siap jalan jauh.</p>
+          <div class="car-actions">
+            <button class="add-cart-btn" onclick="addToCart('Honda Civic Ferio 1996', 65000000)">Tambah ke Keranjang</button>
+            <a class="car-cta" href="https://wa.me/6285772959514?text=Saya+minat+Honda+Civic+Ferio+1996" target="_blank" rel="noopener">Checkout Via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Car 4 -->
+      <div class="car-card" data-aos="fade-up" data-aos-delay="170">
+        <div class="car-image">
+          <img src="https://cdn.dealeraccelerate.com/california/1/71/6387/1920x1440/1974-volkswagen-beetle-bug" alt="Volkswagen Beetle 1974">
+        </div>
+        <div class="car-info">
+          <h3 class="car-title">Volkswagen Beetle 1974</h3>
+          <div class="car-price">Rp 150.000.000</div>
+          <p class="car-desc">Kondisi: Klasik, cat original, body mulus, dokumen lengkap.</p>
+          <div class="car-actions">
+            <button class="add-cart-btn" onclick="addToCart('Volkswagen Beetle 1974', 150000000)">Tambah ke Keranjang</button>
+            <a class="car-cta" href="https://wa.me/6285772959514?text=Saya+minat+Volkswagen+Beetle+1974" target="_blank" rel="noopener">Checkout Via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add more car-cards as needed -->
+    </div>
+  </section>
+
+  <!-- FEATURES (Kenapa Pilih Kami) -->
+  <section class="features" id="about" data-aos="fade-up">
+    <h2>Kenapa Pilih RetroCar.id?</h2>
+    <div class="features-grid">
+      <div class="card" data-aos="zoom-in"><h3>🧰 Kualitas Terjamin</h3><p>Setiap mobil diperiksa menyeluruh sebelum dijual.</p></div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="80"><h3>💬 Layanan Ramah</h3><p>Konsultasi & negosiasi cepat lewat WhatsApp.</p></div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="160"><h3>📜 Dokumen Lengkap</h3><p>Semua kendaraan dilengkapi surat & administrasi yang rapi.</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials" data-aos="fade-up">
+    <h2 style="text-align:center;color:#0066cc">Testimoni Pelanggan</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial" data-aos="fade-right">"Pelayanan cepat dan mobil sesuai deskripsi. Recommended!" — <strong>Rizal</strong></div>
+      <div class="testimonial" data-aos="fade-right" data-aos-delay="80">"Transaksi aman, surat beres. Terima kasih RetroCar!" — <strong>Siti</strong></div>
+      <div class="testimonial" data-aos="fade-right" data-aos-delay="160">"Koleksi mobil klasiknya keren-keren dan original." — <strong>Anton</strong></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" data-aos="fade-up">
+    <h2>Hubungi Kami</h2>
+    <div class="contact-content">
+      <form onsubmit="event.preventDefault(); alert('Terima kasih! Pesan terkirim (demo).')">
+        <input type="text" placeholder="Nama" required />
+        <input type="email" placeholder="Email" required />
+        <textarea rows="4" placeholder="Pesan / Mobil yang diminati" required></textarea>
+        <button type="submit" style="background:linear-gradient(135deg,#0066cc,#cc0000); padding:10px; border:none; border-radius:8px; color:#fff; font-weight:700;">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; <span id="year"></span> RetroCar.id — Semua hak dilindungi.
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="whatsapp-float" onclick="openWhatsAppChat()" title="Chat Admin via WhatsApp">
+    💬
+  </div>
+
+  <!-- SCROLL TOP -->
+  <button id="scrollTopBtn" onclick="scrollToTop()">⬆</button>
+
+  <!-- CLICK SOUND (optional) -->
+  <audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_97b0a3b1d1.mp3?filename=click-124467.mp3" preload="auto"></audio>
+
+  <!-- AOS script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    /* ===== INIT UI ===== */
+    AOS.init({ duration: 800, once: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ===== NAV MOBILE ===== */
+    function toggleMenu(){
+      const menu = document.getElementById('mobileNav');
+      const toggle = document.getElementById('menuToggle');
+      menu.classList.toggle('show');
+      toggle.classList.toggle('active');
+    }
+    function closeMenu(){
+      document.getElementById('mobileNav').classList.remove('show');
+      document.getElementById('menuToggle').classList.remove('active');
+    }
+
+    /* ===== CART LOGIC ===== */
+    let cart = [];
+    const clickSound = document.getElementById('clickSound');
+
+    function formatRupiah(num){
+      return "Rp " + Number(num).toLocaleString('id-ID');
+    }
+
+    function addToCart(nama, harga){
+      // play click sound (non-blocking)
+      try { clickSound.currentTime = 0; clickSound.play().catch(()=>{}); } catch(e){}
+
+      const found = cart.find(i => i.nama === nama);
+      if(found) found.jumlah += 1;
+      else cart.push({ nama, harga, jumlah: 1 });
+      updateCart();
+      // small feedback
+      const original = event?.target;
+      if(original){
+        original.animate([{ transform:'translateY(0)' }, { transform:'translateY(-6px)' }, { transform:'translateY(0)' }], { duration: 300 });
+      }
+    }
+
+    function updateCart(){
+      const list = document.getElementById('cart-items');
+      const count = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+      list.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span style="flex:1">${item.nama} <small style="color:#888">x${item.jumlah}</small></span>
+          <strong style="margin-left:8px">${formatRupiah(item.harga * item.jumlah)}</strong>
+          <button onclick="removeItem(${idx})" style="margin-left:8px;background:none;border:none;color:#cc0000;cursor:pointer;font-weight:700">✕</button>
+        `;
+        list.appendChild(li);
+        total += item.harga * item.jumlah;
+      });
+      count.textContent = cart.reduce((s,i)=>s+i.jumlah,0);
+      totalEl.textContent = formatRupiah(total);
+    }
+
+    function removeItem(index){
+      cart.splice(index,1);
+      updateCart();
+    }
+
+    function clearCart(){
+      if(!cart.length){ alert('Keranjang sudah kosong'); return; }
+      if(confirm('Hapus semua item di keranjang?')) {
+        cart = []; updateCart();
+      }
+    }
+
+    function toggleCart(){
+      const panel = document.getElementById('cart-panel');
+      panel.classList.toggle('show');
+    }
+
+    /* ===== CHECKOUT WA ===== */
+    function checkoutWhatsApp(){
+      if(cart.length === 0){ alert('Keranjang masih kosong!'); return; }
+      let pesan = "Halo, saya ingin memesan mobil berikut:%0A%0A";
+      let total = 0;
+      cart.forEach(it => {
+        pesan += `• ${it.nama} x${it.jumlah} = ${formatRupiah(it.harga * it.jumlah)}%0A`;
+        total += it.harga * it.jumlah;
+      });
+      pesan += `%0ATotal: ${formatRupiah(total)}%0A%0AMohon konfirmasi ketersediaan dan harga akhir.`;
+      // Ganti nomor ini sesuai admin / toko (format internasional tanpa +, contoh: 62812xxxx)
+      const adminNumber = '6285772959514';
+      const url = `https://wa.me/${adminNumber}?text=${pesan}`;
+      window.open(url, '_blank');
+    }
+    /* ===== OPEN WHATSAPP CHAT QUICK ===== */
+    function openWhatsAppChat(){
+      // quick chat message
+      const adminNumber = '6285772959514'; // ganti sesuai kebutuhan
+      window.open(`https://wa.me/${adminNumber}`, '_blank');
+    }
+
+    /* ===== SCROLL TO TOP ===== */
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 500) scrollBtn.classList.add('show'); else scrollBtn.classList.remove('show');
+    });
+    function scrollToTop(){ window.scrollTo({ top:0, behavior:'smooth' }); }
+
+    /* ===== SMALL ENHANCEMENTS ===== */
+    // close cart when clicking outside
+    document.addEventListener('click', (e) => {
+      const panel = document.getElementById('cart-panel');
+      const cartIcon = document.querySelector('.cart-icon');
+      if(!panel.contains(e.target) && !cartIcon.contains(e.target)){
+        // only hide on desktop/touch where panel open
+        if(panel.classList.contains('show')) panel.classList.remove('show');
+      }
+    });
+
+    // initialize cart UI
+    updateCart();
+  </script>
+</body>
+</html>
